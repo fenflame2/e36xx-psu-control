@@ -1,6 +1,6 @@
 #!/bin/sh
 # Command-line tests against the demo and simulated supplies on pseudo-terminals.
-# No hardware and no X display needed. Run with "make test".
+# No hardware and no X display needed. Build first: make && gcc -O2 -o tools/fake_psu tools/fake_psu.c -lm
 cd "$(dirname "$0")/.."
 fail=0
 pass=0

@@ -19,15 +19,14 @@ Download `psu-control-rhel8.tar.gz`, then:
 
     cd ~ && tar xzf ~/Downloads/psu-control-rhel8.tar.gz && cd psu-control-rhel8 && ./e3632a --demo
 
-No compiler, packages or root access are needed. To build the package yourself on any newer x86_64 Linux with [Zig](https://ziglang.org/download/) and the X11/Xft development headers installed, run `make rhel8`. The package is written to `dist/psu-control-rhel8.tar.gz`.
+No compiler, packages or root access are needed. To build the package yourself on any newer x86_64 Linux with [Zig](https://ziglang.org/download/) and the X11/Xft development headers installed, run `sh tools/build_rhel8.sh`. The package is written to `dist/psu-control-rhel8.tar.gz`.
 
-## Build from source
+## Build from source on RHEL 8
 
-    # RHEL 8: sudo dnf install gcc make libX11-devel libXft-devel
-    # Debian/Ubuntu: sudo apt install build-essential libx11-dev libxft-dev
+    sudo dnf install gcc make libX11-devel libXft-devel
     make            # ./psu-control plus the model links
-    make test       # command-line tests against simulated supplies
-    sudo make install
+
+The Makefile only builds the program. To run the command-line tests against simulated supplies, build the simulator with `gcc -O2 -o tools/fake_psu tools/fake_psu.c -lm` and then run `sh tests/run_tests.sh`.
 
 ## Use
 
